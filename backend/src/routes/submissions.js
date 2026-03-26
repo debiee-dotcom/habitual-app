@@ -11,16 +11,25 @@ const router = express.Router();
 const upload = multer({ dest: 'uploads/' });
 
 function mockAIVerification(habitName, isSideQuest) {
-  const score = Math.floor(Math.random() * 20) + 80; // 80-99% highly forgiving for MVP
-  const passes = score > 82; // 10% chance to fail
-  const target = isSideQuest ? (habitName || 'Side Quest') : habitName;
+  // Simulate AI "Processing" delay if this were async
+  const score = Math.floor(Math.random() * 20) + 80; 
+  const passes = score > 82; 
+  const target = isSideQuest ? (habitName || 'Side Quest') : (habitName || 'assigned habit');
   
   if (passes) {
     const points = isSideQuest ? 5 : 10;
-    const feedback = `🤖 AI Verified! Looks like you successfully completed \`${target}\` (${score}% match). +${points} pts!`;
+    const insights = [
+      "Excellent consistency in image composition.",
+      "Clear visual evidence detected in foreground.",
+      "Subject matches the specified habit criteria perfectly.",
+      "Lighting and environment confirm active participation."
+    ];
+    const insight = insights[Math.floor(Math.random() * insights.length)];
+    
+    const feedback = `🤖 AI_VERIFIED: [${score}% Match] ${insight} You've successfully completed \`${target}\`. +${points} PTS!`;
     return { verified: true, score, feedback, points };
   } else {
-    return { verified: false, score, feedback: `🤖 AI rejected this image. Confidence too low (${score}%). Please upload clearer proof of \`${target}\`.`, points: 0 };
+    return { verified: false, score, feedback: `🤖 AI_REJECTED: [${score}% Confidence] Visual artifacts do not clearly align with \`${target}\`. Please provide a clearer uplink of your progress.`, points: 0 };
   }
 }
 

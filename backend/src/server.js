@@ -22,6 +22,7 @@ app.set('io', io);
 // Routes
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/parties', require('./routes/parties'));
+app.use('/api/groups', require('./routes/parties')); // Alias for compatibility
 app.use('/api/tasks', require('./routes/tasks'));
 app.use('/api/submissions', require('./routes/submissions'));
 
